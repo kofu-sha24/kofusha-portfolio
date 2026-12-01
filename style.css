@@ -554,3 +554,6 @@ h1, h2, h3 { margin: 0; line-height: 1.4; font-weight: 700; }
 }
 .copy-btn:hover { background: var(--gold-light); color: var(--navy-deep); }
 .contact__mailto { margin-left: 12px; font-size: 0.82rem; color: var(--sky); text-decoration: underline; }
+
+.fv__emblem { width: 88px; height: 88px; margin-bottom: 22px; }
+@media (max-width: 600px) { .fv__emblem { width: 72px; height: 72px; } }
