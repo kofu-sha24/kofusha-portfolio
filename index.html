@@ -8,6 +8,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&family=Noto+Sans+JP:wght@400;500;700&family=Cormorant+Garamond:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="images/favicon-16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -16,7 +19,8 @@
   <header class="header">
     <div class="container header__inner">
       <a href="#top" class="brand">
-        <span class="brand__ja">光風舎<img class="brand__accent-img" src="images/logo-accent.png" alt=""></span>
+        <img class="brand__emblem" src="images/emblem.png" alt="光風舎ロゴ">
+        <span class="brand__ja">光風舎</span>
         <span class="brand__en">KŌFUSHA</span>
       </a>
 
@@ -236,8 +240,11 @@
         <h2>お気軽にご相談ください</h2>
         <p>「何から始めればいいかわからない」という段階でも大丈夫です。<br class="pc-only">
           まずはお話をお聞かせください。</p>
-        <a href="mailto:kofushaoffice1@gmail.com" class="btn btn--gold">メールで相談する</a>
-        <p class="contact__mail">kofushaoffice1@gmail.com</p>
+        <a href="https://mail.google.com/mail/?view=cm&fs=1&to=kofushaoffice1@gmail.com&su=%E3%80%90%E5%85%89%E9%A2%A8%E8%88%8E%E3%80%91%E3%81%94%E7%9B%B8%E8%AB%87" target="_blank" rel="noopener" class="btn btn--gold">メールで相談する（Gmailが開きます）</a>
+        <p class="contact__mail">kofushaoffice1@gmail.com
+          <button type="button" class="copy-btn" id="copyMailBtn">アドレスをコピー</button>
+          <a class="contact__mailto" href="mailto:kofushaoffice1@gmail.com">メールアプリで開く</a>
+        </p>
       </div>
     </section>
 
@@ -247,7 +254,8 @@
   <footer class="footer">
     <div class="container footer__inner">
       <a href="#top" class="brand brand--light">
-        <span class="brand__ja">光風舎<img class="brand__accent-img" src="images/logo-accent.png" alt=""></span>
+        <img class="brand__emblem" src="images/emblem-rev.png" alt="光風舎ロゴ">
+        <span class="brand__ja">光風舎</span>
         <span class="brand__en">KŌFUSHA</span>
       </a>
       <ul class="footer__nav">
@@ -274,5 +282,14 @@
     });
   })();
 </script>
+  <script>
+    document.getElementById('copyMailBtn').addEventListener('click', function () {
+      var btn = this;
+      navigator.clipboard.writeText('kofushaoffice1@gmail.com').then(function () {
+        btn.textContent = 'コピーしました';
+        setTimeout(function () { btn.textContent = 'アドレスをコピー'; }, 2000);
+      });
+    });
+  </script>
 </body>
 </html>

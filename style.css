@@ -76,7 +76,7 @@ h1, h2, h3 { margin: 0; line-height: 1.4; font-weight: 700; }
 }
 .header__inner { height: 100%; display: flex; align-items: center; justify-content: space-between; }
 
-.brand { display: flex; align-items: baseline; gap: 12px; color: var(--navy); }
+.brand { display: flex; align-items: center; gap: 12px; color: var(--navy); }
 .brand__ja {
   position: relative;
   font-family: var(--font-serif);
@@ -85,12 +85,10 @@ h1, h2, h3 { margin: 0; line-height: 1.4; font-weight: 700; }
   letter-spacing: 0.12em;
 }
 /* ロゴの月と星（元のロゴのモチーフを、読める大きさで添える） */
-.brand__ja { padding-right: 40px; }
-.brand__accent-img {
-  position: absolute;
-  top: -13px; right: 2px;
-  height: 32px;
-  width: auto;
+.brand__emblem {
+  height: 42px;
+  width: 42px;
+  flex: none;
 }
 .brand__en { font-family: var(--font-en); font-size: 0.8rem; letter-spacing: 0.35em; color: var(--muted); margin-left: 8px; }
 .brand--light { color: #fff; }
@@ -542,3 +540,17 @@ h1, h2, h3 { margin: 0; line-height: 1.4; font-weight: 700; }
 .work__links { margin-top: auto; display: flex; flex-wrap: wrap; gap: 8px 20px; }
 .work__links .work__link { margin-top: 0; }
 .work__thumb--video iframe { width: 100%; height: 100%; border: 0; display: block; }
+
+.copy-btn {
+  margin-left: 12px;
+  padding: 4px 12px;
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  color: var(--gold-light);
+  background: transparent;
+  border: 1px solid var(--gold-light);
+  border-radius: 999px;
+  cursor: pointer;
+}
+.copy-btn:hover { background: var(--gold-light); color: var(--navy-deep); }
+.contact__mailto { margin-left: 12px; font-size: 0.82rem; color: var(--sky); text-decoration: underline; }
