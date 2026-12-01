@@ -1,0 +1,544 @@
+/* ==========================================================
+   カラー：ロゴから抽出
+   藍（文字）・金（月と星）・朱（波線）・淡藍（波線）
+   ========================================================== */
+:root {
+  --navy: #1b3d6e;        /* ロゴ文字の藍 */
+  --navy-deep: #0f2547;   /* 夜空のような濃藍 */
+  --sky: #8fa8c9;         /* 波線の淡い藍 */
+  --gold: #c9a14a;        /* 月・星の金 */
+  --gold-light: #e8d39b;
+  --vermilion: #b9412f;   /* 波線の朱 */
+
+  --text: #1f2a3c;
+  --muted: #5e6b7f;
+  --paper: #ffffff;
+  --paper-tint: #f6f5f0;  /* 和紙のような生成り */
+  --line: #e3e2da;
+
+  --font-serif: "Shippori Mincho", "Yu Mincho", serif;
+  --font-sans: "Noto Sans JP", system-ui, sans-serif;
+  --font-en: "Cormorant Garamond", serif;
+
+  --header-h: 72px;
+  --radius: 4px;
+  --shadow: 0 12px 32px rgba(15, 37, 71, 0.10);
+}
+
+/* ---------- リセット ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: var(--header-h); }
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  color: var(--text);
+  background: var(--paper);
+  line-height: 1.9;
+  letter-spacing: 0.04em;
+  -webkit-font-smoothing: antialiased;
+}
+img { max-width: 100%; height: auto; display: block; }
+a { color: inherit; text-decoration: none; }
+ul, ol { list-style: none; margin: 0; padding: 0; }
+h1, h2, h3 { margin: 0; line-height: 1.4; font-weight: 700; }
+
+.container { width: min(1080px, 100% - 32px); margin-inline: auto; }
+.sp-only { display: none; }
+
+/* ---------- ボタン ---------- */
+.btn {
+  display: inline-block;
+  padding: 14px 40px;
+  border: 1px solid var(--navy);
+  background: var(--navy);
+  color: #fff;
+  font-size: 0.95rem;
+  letter-spacing: 0.1em;
+  transition: background 0.3s, color 0.3s;
+}
+.btn:hover { background: transparent; color: var(--navy); }
+.btn--small { padding: 6px 20px; font-size: 0.85rem; }
+.btn--gold { background: var(--gold); border-color: var(--gold); color: var(--navy-deep); font-weight: 700; }
+.btn--gold:hover { background: transparent; color: var(--gold-light); border-color: var(--gold-light); }
+
+/* ==========================================================
+   ヘッダー
+   ========================================================== */
+.header {
+  position: fixed;
+  inset: 0 0 auto;
+  height: var(--header-h);
+  z-index: 100;
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+.header__inner { height: 100%; display: flex; align-items: center; justify-content: space-between; }
+
+.brand { display: flex; align-items: baseline; gap: 12px; color: var(--navy); }
+.brand__ja {
+  position: relative;
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+/* ロゴの月と星（元のロゴのモチーフを、読める大きさで添える） */
+.brand__ja { padding-right: 40px; }
+.brand__accent-img {
+  position: absolute;
+  top: -13px; right: 2px;
+  height: 32px;
+  width: auto;
+}
+.brand__en { font-family: var(--font-en); font-size: 0.8rem; letter-spacing: 0.35em; color: var(--muted); margin-left: 8px; }
+.brand--light { color: #fff; }
+.brand--light .brand__en { color: var(--sky); }
+
+.nav__list { display: flex; align-items: center; gap: 36px; }
+.nav__list a:not(.btn) { position: relative; font-size: 0.9rem; }
+.nav__list a:not(.btn)::after {
+  content: "";
+  position: absolute;
+  left: 0; bottom: -2px;
+  width: 100%; height: 1px;
+  background: var(--gold);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.3s;
+}
+.nav__list a:not(.btn):hover::after { transform: scaleX(1); transform-origin: left; }
+
+.nav-toggle, .nav-toggle__label { display: none; }
+
+/* ==========================================================
+   ヒーロー
+   ========================================================== */
+/* メインビジュアル：鹿と湖の絵 ＋ ロゴ */
+.hero {
+  position: relative;
+  margin-top: var(--header-h);
+  aspect-ratio: 16 / 9;
+  min-height: 480px;
+  max-height: calc(100vh - var(--header-h));
+  width: 100%;
+  background: url("images/hero.png") center 60% / cover no-repeat;
+  overflow: hidden;
+}
+.hero__inner { position: relative; height: 100%; }
+
+/* ロゴは空の右上あたりに、白いすりガラス風のパネルに乗せて表示 */
+.hero__panel {
+  position: absolute;
+  top: 5%;
+  right: 6%;
+  width: clamp(240px, 26vw, 360px);
+  padding: 4px 8px 20px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.36);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  box-shadow: 0 8px 32px rgba(15, 37, 71, 0.08);
+  text-align: center;
+  animation: fadeUp 1.4s 0.2s ease both;
+}
+.hero__logo { margin: 0; }
+.hero__logo img { mix-blend-mode: multiply; } /* ロゴの白背景をなじませる */
+.hero__tagline {
+  margin: -8px 0 0;
+  font-family: var(--font-serif);
+  font-size: clamp(0.85rem, 1.3vw, 1rem);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--navy);
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* キャッチコピー「光風霽月」：ロゴの4色で1文字ずつ */
+.catch {
+  font-family: var(--font-serif);
+  font-size: clamp(3rem, 10vw, 5.5rem);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.25em;
+  margin-right: -0.25em; /* 字間ぶんのズレを補正して中央に */
+  color: var(--navy);
+}
+.c-hikari { color: var(--gold); }
+.c-kaze   { color: var(--sky); }
+.c-sei    { color: var(--navy); }
+.c-getsu  { color: var(--vermilion); }
+.catch__reading {
+  margin: 8px 0 0;
+  font-size: 0.85rem;
+  letter-spacing: 0.5em;
+  color: var(--muted);
+}
+/* ==========================================================
+   セクション共通
+   ========================================================== */
+.section { padding: 120px 0; }
+.section--tint { background: var(--paper-tint); }
+.section--philosophy { padding-top: 72px; }
+.section__head { text-align: center; margin-bottom: 64px; }
+.section__en {
+  margin: 0 0 4px;
+  font-family: var(--font-en);
+  font-size: 1rem;
+  letter-spacing: 0.3em;
+  color: var(--gold);
+}
+.section__en--light { color: var(--gold-light); }
+.section__title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.8rem, 4vw, 2.4rem);
+  color: var(--navy);
+  letter-spacing: 0.15em;
+}
+.section__title::after {
+  content: "";
+  display: block;
+  width: 48px; height: 1px;
+  margin: 20px auto 0;
+  background: linear-gradient(90deg, var(--navy), var(--vermilion));
+}
+.section__lead { margin: 24px 0 0; color: var(--muted); }
+
+/* ==========================================================
+   理念：光風霽月
+   ========================================================== */
+.philosophy { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+.philosophy__item {
+  position: relative;
+  padding: 48px 24px 40px;
+  text-align: center;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--accent, var(--navy));
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.philosophy__item:hover { transform: translateY(-6px); box-shadow: var(--shadow); }
+.philosophy__item--hikari { --accent: var(--gold); }
+.philosophy__item--kaze   { --accent: var(--sky); }
+.philosophy__item--sei    { --accent: var(--navy); }
+.philosophy__item--getsu  { --accent: var(--vermilion); }
+
+.philosophy__kanji {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: 4rem;
+  line-height: 1;
+  color: var(--accent);  /* トップの「光風霽月」と同じ1文字ずつの色 */
+  margin-bottom: 24px;
+}
+.philosophy__item h3 {
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  color: var(--navy);
+  margin-bottom: 8px;
+}
+.philosophy__item p { margin: 0; font-size: 0.9rem; color: var(--muted); }
+
+/* ==========================================================
+   できること
+   ========================================================== */
+.services { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+.service { padding: 40px 32px; background: #fff; border-left: 2px solid var(--gold); }
+.service__num {
+  margin: 0 0 8px;
+  font-family: var(--font-en);
+  font-size: 2rem;
+  line-height: 1;
+  color: var(--sky);
+}
+.service h3 { font-family: var(--font-serif); font-size: 1.2rem; color: var(--navy); margin-bottom: 12px; }
+.service p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+
+/* ==========================================================
+   制作実績（作品は追加するだけで自動で並びます）
+   ========================================================== */
+.works {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 32px;
+}
+.work {
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border: 1px solid var(--line);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.work:hover { transform: translateY(-6px); box-shadow: var(--shadow); }
+
+.work__thumb { aspect-ratio: 16 / 10; overflow: hidden; background: var(--paper-tint); }
+.work__thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s; }
+.work:hover .work__thumb img { transform: scale(1.05); }
+
+/* 画像がないときの仮サムネイル（夜空に金の文字） */
+.work__thumb--placeholder {
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(circle at 75% 25%, rgba(201, 161, 74, 0.35), transparent 30%),
+    linear-gradient(160deg, var(--navy), var(--navy-deep));
+  color: var(--gold-light);
+  font-family: var(--font-serif);
+  font-size: 3.5rem;
+}
+
+.work__body { display: flex; flex-direction: column; flex: 1; padding: 24px 24px 28px; }
+.work__tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+.work__tags li {
+  padding: 0 10px;
+  font-size: 0.75rem;
+  color: var(--navy);
+  border: 1px solid var(--sky);
+}
+.work__title { font-family: var(--font-serif); font-size: 1.15rem; color: var(--navy); }
+.work__text { margin: 8px 0 20px; font-size: 0.9rem; color: var(--muted); }
+.work__link {
+  margin-top: auto;
+  align-self: flex-start;
+  font-size: 0.85rem;
+  color: var(--vermilion);
+  border-bottom: 1px solid currentColor;
+}
+.work__link::after { content: " →"; }
+
+/* ==========================================================
+   プロフィール
+   ========================================================== */
+.profile__body { max-width: 720px; margin: 0 auto; }
+.profile__name {
+  font-family: var(--font-serif);
+  font-size: 1.8rem;
+  color: var(--navy);
+  letter-spacing: 0.15em;
+  margin-bottom: 20px;
+  text-align: center;
+}
+.profile__name small { display: block; font-size: 0.85rem; color: var(--muted); font-weight: 500; letter-spacing: 0.1em; }
+.profile__body > p { color: var(--muted); }
+.profile__info { margin: 28px 0 0; border-top: 1px solid var(--line); }
+.profile__info div { display: flex; gap: 24px; padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 0.9rem; }
+.profile__info dt { width: 6em; flex-shrink: 0; color: var(--navy); font-weight: 700; }
+.profile__info dd { margin: 0; }
+
+/* ==========================================================
+   お問い合わせ
+   ========================================================== */
+.contact {
+  position: relative;
+  padding: 120px 0;
+  text-align: center;
+  color: #fff;
+  background:
+    radial-gradient(circle at 85% 20%, rgba(201, 161, 74, 0.25), transparent 25%),
+    linear-gradient(160deg, var(--navy), var(--navy-deep));
+  overflow: hidden;
+}
+.contact h2 { font-family: var(--font-serif); font-size: clamp(1.6rem, 4vw, 2.2rem); letter-spacing: 0.12em; }
+.contact p:not(.section__en) { margin: 20px 0 40px; color: rgba(255, 255, 255, 0.8); }
+.contact p.contact__mail { margin: 16px 0 0; font-size: 0.9rem; letter-spacing: 0.08em; color: var(--gold-light); }
+
+/* ==========================================================
+   フッター
+   ========================================================== */
+.footer { background: var(--navy-deep); color: rgba(255, 255, 255, 0.7); padding: 56px 0 0; border-top: 1px solid rgba(201, 161, 74, 0.3); }
+.footer__inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 32px; padding-bottom: 40px; }
+.footer__nav { display: flex; flex-wrap: wrap; gap: 8px 28px; font-size: 0.85rem; }
+.footer__nav a:hover { color: var(--gold-light); }
+.footer__copy {
+  margin: 0;
+  padding: 20px 16px;
+  text-align: center;
+  font-family: var(--font-en);
+  font-size: 0.85rem;
+  letter-spacing: 0.15em;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* ==========================================================
+   レスポンシブ
+   ========================================================== */
+@media (max-width: 900px) {
+  .philosophy { grid-template-columns: repeat(2, 1fr); }
+  .services { grid-template-columns: 1fr; }
+  .pc-only { display: none; }
+
+  /* ハンバーガーメニュー（CSSのみ） */
+  .nav-toggle__label { display: block; position: relative; width: 32px; height: 32px; cursor: pointer; }
+  .nav-toggle__label span,
+  .nav-toggle__label span::before,
+  .nav-toggle__label span::after {
+    content: "";
+    position: absolute;
+    width: 24px; height: 1px;
+    background: var(--navy);
+    transition: transform 0.3s, top 0.3s, background 0.3s;
+  }
+  .nav-toggle__label span { top: 16px; left: 4px; }
+  .nav-toggle__label span::before { top: -8px; left: 0; }
+  .nav-toggle__label span::after { top: 8px; left: 0; }
+
+  .nav {
+    position: fixed;
+    inset: var(--header-h) 0 auto;
+    background: #fff;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease;
+    border-bottom: 1px solid var(--line);
+  }
+  .nav__list { flex-direction: column; gap: 0; padding: 8px 16px 24px; }
+  .nav__list li { width: 100%; text-align: center; }
+  .nav__list a:not(.btn) { display: block; padding: 14px 0; }
+  .nav__list .btn { margin-top: 12px; }
+
+  .nav-toggle:checked ~ .nav { max-height: 420px; }
+  .nav-toggle:checked + .nav-toggle__label span { background: transparent; }
+  .nav-toggle:checked + .nav-toggle__label span::before { top: 0; transform: rotate(45deg); }
+  .nav-toggle:checked + .nav-toggle__label span::after { top: 0; transform: rotate(-45deg); }
+}
+
+@media (max-width: 600px) {
+  .sp-only { display: inline; }
+  /* スマホでは鹿が見えるよう左寄りに切り取り、ロゴは上中央へ */
+  .hero { aspect-ratio: auto; height: 70vh; min-height: 440px; background-position: 30% 60%; }
+  .hero__panel { top: 4%; right: 50%; transform: translateX(50%); width: 260px; animation: none; }
+  .section { padding: 88px 0; }
+  .section__head { margin-bottom: 48px; }
+  .philosophy { gap: 12px; }
+  .philosophy__item { padding: 32px 12px 28px; }
+  .philosophy__kanji { font-size: 3rem; margin-bottom: 16px; }
+  .philosophy__item p { font-size: 0.8rem; }
+  .works { grid-template-columns: 1fr; }
+  .brand__en { display: none; }
+  .footer__inner { flex-direction: column; text-align: center; }
+  .footer__nav { justify-content: center; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* ==========================================================
+   ファーストビュー（試作v2で追加）
+   ========================================================== */
+.btn--outline { background: transparent; color: var(--navy); }
+.btn--outline:hover { background: var(--navy); color: #fff; }
+
+.fv {
+  margin-top: var(--header-h);
+  background: linear-gradient(180deg, #eef4f8 0%, var(--paper) 90%);
+  padding: 72px 0 80px;
+}
+.fv__text { max-width: 780px; }
+.fv__eyebrow {
+  margin: 0 0 20px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--gold);
+}
+.fv__catch {
+  font-family: var(--font-serif);
+  font-size: clamp(1.9rem, 4.2vw, 2.9rem);
+  line-height: 1.5;
+  letter-spacing: 0.06em;
+  color: var(--navy-deep);
+}
+.fv__lead { margin: 24px 0 0; color: var(--muted); max-width: 34em; }
+.fv__stats {
+  display: flex;
+  gap: 0;
+  margin: 36px 0 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.fv__stats li {
+  flex: 1;
+  padding: 16px 18px 14px;
+}
+.fv__stats li + li { border-left: 1px solid var(--line); }
+.fv__stat-num {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: clamp(1.4rem, 2.6vw, 1.9rem);
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--navy);
+}
+.fv__stat-label { display: block; margin-top: 6px; font-size: 0.78rem; line-height: 1.6; color: var(--muted); }
+.fv__cta { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 36px; }
+.fv__avail { margin: 20px 0 0; font-size: 0.85rem; font-weight: 700; letter-spacing: 0.06em; color: var(--vermilion); }
+.fv__banner { margin-top: 56px; }
+.fv__banner img {
+  width: 100%;
+  height: clamp(200px, 34vw, 360px);
+  object-fit: cover;
+  object-position: center 62%;
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+}
+.profile__layout {
+  display: flex;
+  gap: 40px;
+  align-items: flex-start;
+  max-width: 880px;
+  margin: 0 auto;
+}
+.profile__img {
+  width: 240px;
+  flex-shrink: 0;
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+}
+.profile__layout .profile__body { margin: 0; flex: 1; min-width: 0; }
+.profile__layout .profile__name { text-align: left; }
+
+@media (max-width: 900px) {
+  .fv { padding: 48px 0 56px; }
+  .profile__layout { flex-direction: column; align-items: center; }
+  .profile__layout .profile__name { text-align: center; }
+}
+@media (max-width: 600px) {
+  .fv__stats { flex-direction: column; }
+  .fv__stats li + li { border-left: none; border-top: 1px solid var(--line); }
+}
+.fv__sub { margin: 14px 0 0; font-size: 0.9rem; color: var(--muted); max-width: 34em; }
+
+/* ==========================================================
+   制作実績スライダー（試作v2で追加）
+   ========================================================== */
+.works-nav { display: flex; gap: 8px; justify-content: flex-end; margin-bottom: 20px; }
+.works-nav button {
+  width: 44px; height: 44px;
+  border: 1px solid var(--navy);
+  border-radius: 50%;
+  background: #fff;
+  color: var(--navy);
+  font-size: 1.05rem;
+  cursor: pointer;
+  transition: background 0.3s, color 0.3s;
+}
+.works-nav button:hover { background: var(--navy); color: #fff; }
+.works {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  gap: 28px;
+  padding: 4px 4px 16px;
+  scrollbar-width: thin;
+}
+.work { flex: 0 0 min(340px, 84%); scroll-snap-align: start; }
+.work__links { margin-top: auto; display: flex; flex-wrap: wrap; gap: 8px 20px; }
+.work__links .work__link { margin-top: 0; }
+.work__thumb--video iframe { width: 100%; height: 100%; border: 0; display: block; }

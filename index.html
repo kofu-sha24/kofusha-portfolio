@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>光風舎 KŌFUSHA | ポートフォリオ</title>
+  <meta name="description" content="光風舎（KŌFUSHA）のポートフォリオサイト。AIで現場の課題を照らし、地域産業が輝き続ける未来へ。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&family=Noto+Sans+JP:wght@400;500;700&family=Cormorant+Garamond:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===================== ヘッダー ===================== -->
+  <header class="header">
+    <div class="container header__inner">
+      <a href="#top" class="brand">
+        <span class="brand__ja">光風舎<img class="brand__accent-img" src="images/logo-accent.png" alt=""></span>
+        <span class="brand__en">KŌFUSHA</span>
+      </a>
+
+      <input type="checkbox" id="nav-toggle" class="nav-toggle">
+      <label for="nav-toggle" class="nav-toggle__label" aria-label="メニュー"><span></span></label>
+
+      <nav class="nav">
+        <ul class="nav__list">
+          <li><a href="#philosophy">理念</a></li>
+          <li><a href="#services">できること</a></li>
+          <li><a href="#works">制作実績</a></li>
+          <li><a href="#profile">プロフィール</a></li>
+          <li><a href="#contact" class="btn btn--small">お問い合わせ</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- ===================== ヒーロー ===================== -->
+    <section class="fv">
+      <div class="container">
+        <div class="fv__text">
+          <p class="fv__eyebrow">光風舎 KŌFUSHA｜企画・マーケティング／業務効率化</p>
+          <h1 class="fv__catch">本来の仕事に、<br>集中できる環境を。</h1>
+          <p class="fv__lead">
+            請求書づくり、情報発信、日々の事務作業…。本来業務以外のことに、時間を取られていませんか。
+            AIと仕組みでその負担を軽くして、あなたが本来の仕事に集中できる環境を整えます。
+          </p>
+          <p class="fv__sub">
+            企画・マーケティング歴30年。RPA・kintone・Google Apps Scriptなどを使った業務の仕組みづくりと、生成AIの活用を手がけています。
+          </p>
+          <ul class="fv__stats">
+            <li>
+              <span class="fv__stat-num">月160時間</span>
+              <span class="fv__stat-label">RPAを自作して削減した事務作業</span>
+            </li>
+            <li>
+              <span class="fv__stat-num">170%</span>
+              <span class="fv__stat-label">新規入会目標の達成率（半年間）</span>
+            </li>
+            <li>
+              <span class="fv__stat-num">30年+</span>
+              <span class="fv__stat-label">企画・マーケティングの経験</span>
+            </li>
+          </ul>
+          <div class="fv__cta">
+            <a href="#works" class="btn">制作実績を見る</a>
+            <a href="#contact" class="btn btn--outline">相談する</a>
+          </div>
+        </div>
+        <div class="fv__banner">
+          <img src="images/hero.png" alt="" width="1680" height="944">
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 理念：光風霽月 ===================== -->
+    <section id="philosophy" class="section section--philosophy">
+      <div class="container">
+        <header class="section__head">
+          <p class="section__en">Philosophy</p>
+          <h2 class="catch" aria-label="光風霽月">
+            <span class="c-hikari">光</span><span class="c-kaze">風</span><span class="c-sei">霽</span><span class="c-getsu">月</span>
+          </h2>
+          <p class="catch__reading">こうふうせいげつ</p>
+          <p class="section__lead">
+            雨上がりに吹く爽やかな風と、澄みわたる月。<br>
+            屋号「光風舎」には、この言葉に込めた4つの想いがあります。
+          </p>
+        </header>
+
+        <ol class="philosophy">
+          <li class="philosophy__item philosophy__item--hikari">
+            <span class="philosophy__kanji">光</span>
+            <h3>見える化</h3>
+            <p>AIで現場の課題を照らす</p>
+          </li>
+          <li class="philosophy__item philosophy__item--kaze">
+            <span class="philosophy__kanji">風</span>
+            <h3>巡らせる</h3>
+            <p>情報と仕事の風通しをよくする</p>
+          </li>
+          <li class="philosophy__item philosophy__item--sei">
+            <span class="philosophy__kanji">霽</span>
+            <h3>晴らす</h3>
+            <p>滞りを取り除き、迷いを晴らす</p>
+          </li>
+          <li class="philosophy__item philosophy__item--getsu">
+            <span class="philosophy__kanji">月</span>
+            <h3>続ける</h3>
+            <p>地域産業が輝き続ける未来へ</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ===================== できること ===================== -->
+    <!-- ※仮の内容です。実際のサービスに合わせて書き換えてください -->
+    <section id="services" class="section section--tint">
+      <div class="container">
+        <header class="section__head">
+          <p class="section__en">Services</p>
+          <h2 class="section__title">できること</h2>
+        </header>
+
+        <div class="services">
+          <article class="service">
+            <p class="service__num">01</p>
+            <h3>業務改善・効率化</h3>
+            <p>日々の業務を聞き取り、負担になっている作業を洗い出します。RPA・kintone・Google Apps Scriptなどによる自動化で、その作業自体を減らします。</p>
+          </article>
+          <article class="service">
+            <p class="service__num">02</p>
+            <h3>生成AI活用の支援</h3>
+            <p>生成AIを「日々の仕事のどこに・どう使うと効くか」から一緒に考え、専門用語に頼らず、現場の誰もが無理なく使い続けられる形に定着させます。</p>
+          </article>
+          <article class="service">
+            <p class="service__num">03</p>
+            <h3>企画・マーケティング</h3>
+            <p>商品やサービスの魅力を整理し、誰に・どう届けるかの企画を立てます。WebサイトやSNS発信の企画・ディレクションまで対応します。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 制作実績 ===================== -->
+    <section id="works" class="section">
+      <div class="container">
+        <header class="section__head">
+          <p class="section__en">Works</p>
+          <h2 class="section__title">制作実績</h2>
+        </header>
+
+        <div class="works-nav">
+          <button type="button" id="worksPrev" aria-label="前の実績へ">←</button>
+          <button type="button" id="worksNext" aria-label="次の実績へ">→</button>
+        </div>
+        <div class="works" id="worksTrack">
+
+          <article class="work">
+            <div class="work__thumb"><img src="images/works/work-schedule.jpg" alt="特養の勤務表づくり支援アプリのイメージ" width="1200" height="750"></div>
+            <div class="work__body">
+              <ul class="work__tags">
+                <li>業務効率化</li>
+                <li>Webアプリ開発</li>
+              </ul>
+              <h3 class="work__title">特養の勤務表づくり支援アプリ</h3>
+              <p class="work__text">希望集めから自動作成までを一つにした勤務表アプリを開発。配置基準の自動チェックと「組めない理由が見える自動作成」で、手薄な時間を約3割減らしました（デモでの実測）。</p>
+              <div class="work__links">
+                <a href="https://work-schedule-demo-one.vercel.app/" class="work__link" target="_blank" rel="noreferrer">デモを触ってみる</a>
+                <a href="https://youtu.be/b9bMLn5W4m8" class="work__link" target="_blank" rel="noreferrer">使い方動画を見る（47秒）</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="work">
+            <div class="work__thumb work__thumb--placeholder">風</div>
+            <div class="work__body">
+              <ul class="work__tags">
+                <li>業務改善</li>
+                <li>RPA</li>
+              </ul>
+              <h3 class="work__title">RPA構築による労務業務の効率化</h3>
+              <p class="work__text">従業員1,700名の企業で、属人化していた労務の定型・非定型業務を洗い出し、RPAを自ら構築。月160時間の事務作業を削減し、マニュアル化まで行いました。</p>
+            </div>
+          </article>
+
+          <article class="work">
+            <div class="work__thumb work__thumb--placeholder">霽</div>
+            <div class="work__body">
+              <ul class="work__tags">
+                <li>業務改善</li>
+                <li>ツール開発</li>
+              </ul>
+              <h3 class="work__title">Google Apps Scriptによる社内ツール開発</h3>
+              <p class="work__text">出退勤・社用車・備品を管理する社内ポータル、請求書PDFの自動生成とメール送信、保育園の行事報告の提出管理など、現場の手間を減らすツールを開発・運用しました。</p>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== プロフィール ===================== -->
+    <section id="profile" class="section section--tint">
+      <div class="container profile">
+        <header class="section__head">
+          <p class="section__en">Profile</p>
+          <h2 class="section__title">プロフィール</h2>
+        </header>
+        <div class="profile__layout">
+          <img class="profile__img" src="images/profile.png" alt="小原 由加のイラスト" width="1632" height="1536">
+          <div class="profile__body">
+          <h3 class="profile__name">小原 由加<small>光風舎 代表</small></h3>
+          <p>
+            企画・マーケティングの仕事に30年以上携わってきました。エンタメ、広告、製造、IT、保育・教育と業界はさまざまですが、一貫してきたのは「商品やサービスの魅力を、届く形に変える」仕事です。前職ではRPAを自ら構築して月160時間の事務作業を削減し、企画では新規入会の目標を半年で170%達成したこともあります。
+          </p>
+          <p>
+            経済産業省のCOOL JAPAN事業では、地域の伝統工芸や一次産業をコンテンツとして発信し認知していただく仕事に関わりました。確かな技術を持ちながら、人手不足や事務作業に追われ、本来の仕事に集中できない方々に出会う中、そういう方々の負担をAIと仕組みで軽くし、本来の仕事に集中できる環境を整えるために立ち上げたのが、光風舎です。
+          </p>
+          <dl class="profile__info">
+            <div><dt>得意分野</dt><dd>業務改善・効率化 / 生成AI活用 / Web企画・ディレクション</dd></div>
+            <div><dt>使用ツール</dt><dd>ChatGPT / Claude / Google Workspace / kintone など</dd></div>
+            <div><dt>開発技術</dt><dd>Next.js / React / TypeScript / Python / Supabase</dd></div>
+          </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== お問い合わせ ===================== -->
+    <section id="contact" class="contact">
+      <div class="container contact__inner">
+        <p class="section__en section__en--light">Contact</p>
+        <h2>お気軽にご相談ください</h2>
+        <p>「何から始めればいいかわからない」という段階でも大丈夫です。<br class="pc-only">
+          まずはお話をお聞かせください。</p>
+        <a href="mailto:kofushaoffice1@gmail.com" class="btn btn--gold">メールで相談する</a>
+        <p class="contact__mail">kofushaoffice1@gmail.com</p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================== フッター ===================== -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <a href="#top" class="brand brand--light">
+        <span class="brand__ja">光風舎<img class="brand__accent-img" src="images/logo-accent.png" alt=""></span>
+        <span class="brand__en">KŌFUSHA</span>
+      </a>
+      <ul class="footer__nav">
+        <li><a href="#philosophy">理念</a></li>
+        <li><a href="#services">できること</a></li>
+        <li><a href="#works">制作実績</a></li>
+        <li><a href="#profile">プロフィール</a></li>
+        <li><a href="#contact">お問い合わせ</a></li>
+      </ul>
+    </div>
+    <p class="footer__copy">&copy; 2026 光風舎 KŌFUSHA</p>
+  </footer>
+
+<script>
+  (function () {
+    var track = document.getElementById('worksTrack');
+    if (!track) return;
+    var step = 368;
+    document.getElementById('worksPrev').addEventListener('click', function () {
+      track.scrollBy({ left: -step, behavior: 'smooth' });
+    });
+    document.getElementById('worksNext').addEventListener('click', function () {
+      track.scrollBy({ left: step, behavior: 'smooth' });
+    });
+  })();
+</script>
+</body>
+</html>
